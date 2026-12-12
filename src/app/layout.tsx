@@ -24,6 +24,13 @@ export const metadata: Metadata = {
   title: "Berlin Art Bakery | Berlin’den İlham Alan Bir Fırın Kültürü",
   description:
     "Sınırları olmayan fırın. Alman ekşi maya disiplini, Fransız laminasyon ustalığı ve İtalyan aroması — İstanbul’da 6 şube ile günlük taze üretim.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "256x256" },
+    ],
+    apple: "/apple-icon.png",
+  },
 };
 
 export default function RootLayout({
@@ -36,7 +43,7 @@ export default function RootLayout({
       lang="tr"
       className={`${bricolage.variable} ${jakarta.variable} ${spaceMono.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-[#FAF5EE] text-[#231710] font-sans overflow-x-hidden selection:bg-[#231710] selection:text-[#FAF5EE]">
+      <body className="min-h-screen bg-[#FAF5EE] text-[#231710] font-sans overflow-x-clip selection:bg-[#231710] selection:text-[#FAF5EE]">
         {children}
       </body>
     </html>
