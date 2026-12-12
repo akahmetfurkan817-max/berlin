@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+:root {
+  --berlin-orange: #e87722;
+  --berlin-orange-deep: #d46312;
+  --berlin-espresso: #231710;
+  --berlin-cream: #faf5ee;
+  --berlin-sand: #eadccb;
+  --berlin-mint: #9cc3bc;
+  --berlin-mint-bright: #b7ded6;
+  --berlin-yellow: #f5c443;
+  --berlin-berry: #d9383a;
+}
+
+@theme inline {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+html,
+body {
+  background-color: var(--berlin-cream);
+  color: var(--berlin-espresso);
+}
+
+.font-display {
+  font-family: var(--font-display), sans-serif;
+}
+
+.font-sans {
+  font-family: var(--font-sans), sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), monospace;
+}
+
+/* Neo-brutalist hard offset ink shadows */
+.shadow-ink-sm {
+  box-shadow: 2px 2px 0px #231710;
+}
+
+.shadow-ink {
+  box-shadow: 4px 4px 0px #231710;
+}
+
+.shadow-ink-lg {
+  box-shadow: 6px 6px 0px #231710;
+}
+
+.shadow-orange {
+  box-shadow: 4px 4px 0px #e87722;
+}
+
+.shadow-mint {
+  box-shadow: 4px 4px 0px #9cc3bc;
+}
+
+/* Cutout sticker shadow */
+.cutout-shadow {
+  filter: drop-shadow(0px 14px 16px rgba(35, 23, 16, 0.28))
+    drop-shadow(4px 6px 0px rgba(35, 23, 16, 0.22));
+}
+
+.cutout-shadow-light {
+  filter: drop-shadow(0px 10px 12px rgba(0, 0, 0, 0.28))
+    drop-shadow(3px 5px 0px rgba(35, 23, 16, 0.35));
+}
+
+/* Giant outlined editorial numbers (01, 02, 03) */
+.stroke-num {
+  -webkit-text-stroke: 2.5px #231710;
+  color: transparent;
+}
+
+.stroke-num-light {
+  -webkit-text-stroke: 2.5px #faf5ee;
+  color: transparent;
+}
+
+/* Shelf wobble keyframe */
+@keyframes pastryWobble {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-16px) rotate(-6deg) scale(1.06);
+  }
+  55% {
+    transform: translateY(-12px) rotate(5deg) scale(1.05);
+  }
+  80% {
+    transform: translateY(-14px) rotate(-2deg) scale(1.05);
+  }
+  100% {
+    transform: translateY(-12px) rotate(0deg) scale(1.05);
+  }
+}
+
+.hover-wobble:hover {
+  animation: pastryWobble 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Radial color flood transition */
+@keyframes radialFlood {
+  0% {
+    clip-path: circle(0% at var(--fx, 50%) var(--fy, 85%));
+  }
+  100% {
+    clip-path: circle(160% at var(--fx, 50%) var(--fy, 85%));
+  }
+}
+
+.animate-radial-flood {
+  animation: radialFlood 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle horizontal marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #faf5ee;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #231710;
+  border: 2px solid #faf5ee;
+  border-radius: 999px;
+}
