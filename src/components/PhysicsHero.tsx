@@ -164,8 +164,8 @@ export default function PhysicsHero({ lang, heroOverride }: PhysicsHeroProps) {
     resize();
     window.addEventListener("resize", resize);
 
-    const gravity = 0.42;
-    const floorOffset = 104; // above bottom floor bar
+    const gravity = hero.clientWidth < 640 ? 0.58 : 0.42;
+    const floorOffset = hero.clientWidth < 640 ? 92 : 104; // above bottom floor bar
 
     const step = () => {
       const w = hero.clientWidth;
@@ -318,6 +318,20 @@ export default function PhysicsHero({ lang, heroOverride }: PhysicsHeroProps) {
     setMouseTilt({ x: nx * 14, y: ny * 10 });
   };
 
+  const handleTouchMove = (e: React.TouchEvent<HTMLElement>) => {
+    const rect = heroRef.current?.getBoundingClientRect();
+    const touch = e.touches[0];
+    if (!rect || !touch) return;
+    const x = touch.clientX - rect.left;
+    const y = touch.clientY - rect.top;
+    mouseRef.current = {
+      vx: x - mouseRef.current.x,
+      vy: y - mouseRef.current.y,
+      x,
+      y,
+    };
+  };
+
   const handleHeroClick = (e: React.MouseEvent<HTMLElement>) => {
     // Ignore clicks on buttons/links
     if ((e.target as HTMLElement).closest("button, a")) return;
@@ -349,6 +363,7 @@ export default function PhysicsHero({ lang, heroOverride }: PhysicsHeroProps) {
       id="hero"
       ref={heroRef}
       onMouseMove={handleMouseMove}
+      onTouchMove={handleTouchMove}
       onClick={handleHeroClick}
       className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden select-none cursor-crosshair"
       style={{ backgroundColor: floodState.active ? floodState.prevBg : theme.bg }}

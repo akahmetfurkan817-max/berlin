@@ -100,18 +100,18 @@ export default function MenuDirectory({ lang, products }: MenuDirectoryProps) {
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-4 sm:gap-6 shrink-0">
+                  <div className="flex items-center gap-3 sm:gap-6 shrink-0">
                     <div
-                      className={`hidden md:block pointer-events-none transition-all duration-300 ${
-                        isHovered
+                      className={`pointer-events-none transition-all duration-300 ${
+                        isHovered || isOpen
                           ? "opacity-100 scale-100 rotate-6 translate-y-0"
-                          : "opacity-0 scale-75 -rotate-12 translate-y-2"
+                          : "hidden md:block opacity-0 scale-75 -rotate-12 translate-y-2"
                       }`}
                     >
                       <img
                         src={cat.previewCutout}
                         alt={cat.name[lang]}
-                        className="w-20 h-20 object-contain cutout-shadow-light"
+                        className="w-12 h-12 sm:w-20 sm:h-20 object-contain cutout-shadow-light"
                       />
                     </div>
 
